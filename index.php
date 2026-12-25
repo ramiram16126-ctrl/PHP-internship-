@@ -1,22 +1,38 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <meta charset="UTF-8">
-    <title>PHP Internship Task 1</title>
+    <title>Student Registration</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <h1>PHP Internship Task 1</h1>
+<h2>Student Registration Form</h2>
 
-    <?php
-    date_default_timezone_set("Asia/Kolkata");
+<form action="process.php" method="POST">
 
-    echo "<h2>My Name: Rami Ram Vinodbhai</h2>";
+    <input type="text" name="name" placeholder="Full Name">
 
-    echo "<h2>Today's Date: " . date("d-m-Y") . "</h2>";
+    <input type="email" name="email" placeholder="Email">
 
-    echo "<h2>PHP Version: " . PHP_VERSION . "</h2>";
-    ?>
+    <input type="text" name="phone" placeholder="Phone Number">
+
+    <button type="submit">Register (POST)</button>
+
+</form>
+
+<hr>
+
+<form action="process.php" method="GET">
+
+    <input type="text" name="name" placeholder="Full Name">
+
+    <input type="email" name="email" placeholder="Email">
+
+    <input type="text" name="phone" placeholder="Phone Number">
+
+    <button type="submit">Register (GET)</button>
+
+</form>
 
 </body>
 </html>
