@@ -1,38 +1,28 @@
+<?php
+session_start();
+
+// Store username in session
+$_SESSION['username'] = "Rami";
+?>
+
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Student Registration</title>
+    <title>PHP Internship</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<h2>Student Registration Form</h2>
+<?php include 'header.php'; ?>
+<?php include 'nav.php'; ?>
 
-<form action="process.php" method="POST">
+<h2>Welcome to PHP Internship</h2>
 
-    <input type="text" name="name" placeholder="Full Name">
+<p>Hello, <?php echo $_SESSION['username']; ?>!</p>
 
-    <input type="email" name="email" placeholder="Email">
+<a href="profile.php">Go to Profile</a>
 
-    <input type="text" name="phone" placeholder="Phone Number">
-
-    <button type="submit">Register (POST)</button>
-
-</form>
-
-<hr>
-
-<form action="process.php" method="GET">
-
-    <input type="text" name="name" placeholder="Full Name">
-
-    <input type="email" name="email" placeholder="Email">
-
-    <input type="text" name="phone" placeholder="Phone Number">
-
-    <button type="submit">Register (GET)</button>
-
-</form>
+<?php include 'footer.php'; ?>
 
 </body>
 </html>
