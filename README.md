@@ -1,34 +1,49 @@
-PHP Basics – Day 3
+MySQL and phpMyAdmin Basics
+
+Project Name
+
+Notice Board Database
 
 Objective
 
-Learn PHP basics including variables, strings, arrays and control flow.
+To design a Notice Board database using MySQL and phpMyAdmin.
 
-Topics Covered
+Database Name
 
-1. Variables and Strings
-2. Indexed Arrays
-3. Associative Arrays
-4. If-Else Conditions
-5. Switch Statements
-6. Loops
-7. Functions
-8. Marks-to-Grade Calculator
+notice_board
 
-Files
+Tables
 
-- variables.php
-- arrays.php
-- control_flow.php
-- functions.php
-- grade_calculator.php
+1. users
+2. categories
+3. notices
 
-Technologies Used
+SQL Operations
 
-- PHP
-- XAMPP
+- CREATE
+- INSERT
+- SELECT
+- UPDATE
+- DELETE
+- INNER JOIN
+
+Relationships
+
+- One User can create many Notices.
+- One Category can contain many Notices.
+
+Tools Used
+
 - Visual Studio Code
+- XAMPP
+- MySQL
+- phpMyAdmin
 
-Task Status
+Submission Files
 
-Completed PHP Basics Day 2 Task.
+- notice_board.sql
+- ER_Diagram.png
+
+Conclusion
+
+Successfully designed the Notice Board database and performed basic SQL operations.
