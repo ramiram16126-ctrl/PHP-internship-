@@ -1,28 +1,57 @@
 <?php
-session_start();
 
-// Store username in session
-$_SESSION['username'] = "Rami";
+require_once "db.php";
+try {
+
+    $sql = "SELECT * FROM notices ORDER BY id DESC";
+
+    $stmt = $pdo->prepare($sql);
+
+    $stmt->execute();
+
+    $notices = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+} catch (PDOException $e) {
+
+    die("Error fetching notices: " . $e->getMessage());
+
+}
+
 ?>
 
 <!DOCTYPE html>
 <html>
 <head>
-    <title>PHP Internship</title>
+    <title>Notice Board</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<?php include 'header.php'; ?>
-<?php include 'nav.php'; ?>
+    <h1>Notice Board</h1>
 
-<h2>Welcome to PHP Internship</h2>
+    <?php if (!empty($notices)): ?>
 
-<p>Hello, <?php echo $_SESSION['username']; ?>!</p>
+        <?php foreach ($notices as $notice): ?>
 
-<a href="profile.php">Go to Profile</a>
+            <div clss="no">
+                <h3>
+                    <?= htmlspecialchars($notice['title'] ?? 'Notice') ?>
+                </h3>
 
-<?php include 'footer.php'; ?>
+                <p>
+                    <?= htmlspecialchars($notice['description'] ?? '') ?>
+                </p>
+            </div>
+
+            <hr>
+
+        <?php endforeach; ?>
+
+    <?php else: ?>
+
+        <p>No notices available.</p>
+
+    <?php endif; ?>
 
 </body>
 </html>
