@@ -1,57 +1,56 @@
 <?php
+require_once __DIR__ . "/db.php";
 
-require_once "db.php";
-try {
+$sql = "SELECT notices.*, 
+               categories.category_name,
+               users.name AS user_name
+        FROM notices
+        LEFT JOIN categories 
+        ON notices.category_id = categories.id
+        LEFT JOIN users 
+        ON notices.user_id = users.id
+        ORDER BY notices.id DESC";
 
-    $sql = "SELECT * FROM notices ORDER BY id DESC";
-
-    $stmt = $pdo->prepare($sql);
-
-    $stmt->execute();
-
-    $notices = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
-} catch (PDOException $e) {
-
-    die("Error fetching notices: " . $e->getMessage());
-
-}
-
+$stmt = $pdo->query($sql);
+$notices = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
 <!DOCTYPE html>
 <html>
 <head>
     <title>Notice Board</title>
-    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <h1>Notice Board</h1>
+<h2>Notice Board</h2>
 
-    <?php if (!empty($notices)): ?>
+<a href="create.php">Create New Notice</a>
 
-        <?php foreach ($notices as $notice): ?>
+<hr>
 
-            <div clss="no">
-                <h3>
-                    <?= htmlspecialchars($notice['title'] ?? 'Notice') ?>
-                </h3>
+<?php foreach ($notices as $notice): ?>
 
-                <p>
-                    <?= htmlspecialchars($notice['description'] ?? '') ?>
-                </p>
-            </div>
+    <h3><?php echo htmlspecialchars($notice['title']); ?></h3>
 
-            <hr>
+    <p><?php echo htmlspecialchars($notice['description']); ?></p>
 
-        <?php endforeach; ?>
+    <p>
+        Category:
+        <?php echo htmlspecialchars($notice['category_name'] ?? 'N/A'); ?>
+    </p>
 
-    <?php else: ?>
+    <p>
+        Posted By:
+        <?php echo htmlspecialchars($notice['user_name'] ?? 'N/A'); ?>
+    </p>
 
-        <p>No notices available.</p>
+    <a href="view.php?id=<?php echo $notice['id']; ?>">View</a> |
+    <a href="edit.php?id=<?php echo $notice['id']; ?>">Edit</a> |
+    <a href="delete.php?id=<?php echo $notice['id']; ?>">Delete</a>
 
-    <?php endif; ?>
+    <hr>
+
+<?php endforeach; ?>
 
 </body>
 </html>
